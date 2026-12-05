@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech&thread | Modern Fashion & Lifestyle Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Hind Siliguri -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+            scroll-behavior: smooth;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .animate-toast {
+            animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
+
+    <!-- Customer Toast Notification Container -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-slate-950 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+        🎉 Cash on Delivery Nationwide! Free Delivery on Orders of 2 or More Items.
+    </div>
+
+    <!-- Navigation Header (Pure Customer Storefront - No Admin Buttons) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#" onclick="filterCategory('All')" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 bg-slate-900 text-white rounded-xl flex items-center justify-center font-extrabold text-xl tracking-tighter group-hover:bg-indigo-600 transition-colors shadow-sm">
+                        T&amp;t
+                    </div>
+                    <div>
+                        <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">Tech<span class="text-indigo-600">&amp;</span>thread</span>
+                        <span class="hidden sm:block text-[10px] uppercase tracking-widest text-slate-400 font-semibold -mt-1">Wear the Future</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav id="header-nav-links" class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <button onclick="filterCategory('All')" class="hover:text-indigo-600 transition-colors">All Collection</button>
+                </nav>
+
+                <!-- Customer Shopping Bag Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openCart()" class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>Order Bag</span>
+                        <span id="cart-count" class="bg-white text-slate-900 text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="relative bg-slate-900 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-25 bg-[radial-gradient(#6366f1_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div class="space-y-6">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-indigo-400 animate-ping"></span> New Collection 2027
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Smart Comfort Meets <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-300">Modern Craft.</span>
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+                        Tech&amp;thread brings premium hoodies, cotton twill shirts, artisan katua, and modern techwear collections. Select your preferred size and color to order effortlessly.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#products-section" class="px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm sm:text-base transition-all shadow-lg shadow-indigo-600/30 flex items-center gap-2">
+                            <span>Shop Collection</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Featured Hero Showcase -->
+                <div class="hidden lg:grid grid-cols-2 gap-4">
+                    <div onclick="openProductModal('tt-01')" class="cursor-pointer bg-slate-800/80 border border-slate-700/80 p-4 rounded-2xl backdrop-blur-sm transform translate-y-4 hover:border-indigo-500 transition-all">
+                        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x450/1e293b/ffffff?text=Signature+Hoodie'" alt="Signature Hoodie" class="w-full h-56 object-cover rounded-xl mb-3">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-xs text-indigo-400 font-semibold">Winter Best Seller</p>
+                                <h3 class="font-bold text-white">Signature Cord Hoodie</h3>
+                            </div>
+                            <span class="font-bold text-cyan-300">৳১,৪৫০</span>
+                        </div>
+                    </div>
+                    <div onclick="openProductModal('tt-03')" class="cursor-pointer bg-slate-800/80 border border-slate-700/80 p-4 rounded-2xl backdrop-blur-sm transform -translate-y-4 hover:border-indigo-500 transition-all">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x450/1e293b/ffffff?text=Cotton+Twill+Shirt'" alt="Casual Shirt" class="w-full h-56 object-cover rounded-xl mb-3">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-xs text-indigo-400 font-semibold">Everyday Essential</p>
+                                <h3 class="font-bold text-white">Urban Twill Shirt</h3>
+                            </div>
+                            <span class="font-bold text-cyan-300">৳১,১৫০</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter & Product Grid Section -->
+    <section id="products-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-slate-200">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Featured Collection</h2>
+                <p class="text-sm text-slate-500 mt-1">Tap any item to choose your preferred color and size</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <div id="category-pills" class="flex flex-wrap gap-2">
+                    <button onclick="filterCategory('All')" data-cat="All" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-all">All</button>
+                </div>
+
+                <div class="relative flex-grow sm:flex-grow-0 min-w-[200px]">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-input" onkeyup="renderProducts()" placeholder="Search products..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8"></div>
+    </section>
+
+    <!-- Trust Features -->
+    <section class="bg-white border-t border-slate-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="truck" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-900">Fast Home Delivery</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">24–48 hours inside Dhaka and 2–3 days nationwide delivery.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-900">100% Quality Guarantee</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Inspect your parcel in front of the rider before making payment.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-900">Easy Size Exchange</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Hassle-free size exchange within 3 days if the fit isn't right.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Options Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <div class="relative bg-slate-100 h-64 md:h-auto overflow-hidden">
+                    <img id="modal-img" src="" alt="Product" class="w-full h-full object-cover transition-all duration-300">
+                    <div id="modal-color-tint" class="absolute inset-0 pointer-events-none transition-all duration-300 opacity-0 mix-blend-multiply"></div>
+                    <span id="modal-category" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-semibold backdrop-blur-sm">Category</span>
+                    <span id="modal-active-color-pill" class="hidden absolute bottom-3 left-3 px-3 py-1.5 rounded-xl bg-slate-950/85 text-white text-xs font-bold backdrop-blur-md shadow-lg flex items-center gap-2">
+                        <span id="modal-active-color-dot" class="w-3 h-3 rounded-full border border-white/60"></span>
+                        <span id="modal-active-color-text">Color</span>
+                    </span>
+                </div>
+
+                <div class="p-6 flex flex-col justify-between space-y-5">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 id="modal-title" class="text-xl font-extrabold text-slate-900">Product Title</h3>
+                            <button onclick="closeProductModal()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+                                <i data-lucide="x" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-2.5 mt-1">
+                            <p id="modal-price" class="text-2xl font-extrabold text-indigo-600">৳0</p>
+                            <span id="modal-old-price" class="hidden text-sm line-through text-slate-400 font-semibold">৳0</span>
+                            <span id="modal-discount-badge" class="hidden px-2 py-0.5 rounded-lg bg-red-100 text-red-700 text-xs font-extrabold">-0% OFF</span>
+                        </div>
+                        <p id="modal-desc" class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">Description</p>
+
+                        <!-- Color Selector -->
+                        <div class="mt-4">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Select Color: <span id="selected-color-label" class="text-slate-900">Black</span></label>
+                            <div id="modal-colors" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <!-- Size Selector -->
+                        <div class="mt-4">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Select Size: <span id="selected-size-label" class="text-slate-900">L</span></label>
+                            <div id="modal-sizes" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <!-- Quantity -->
+                        <div class="mt-4">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Quantity</label>
+                            <div class="inline-flex items-center border border-slate-200 rounded-xl bg-slate-50">
+                                <button onclick="changeModalQty(-1)" class="px-3.5 py-1.5 font-bold text-slate-700 hover:bg-slate-200 rounded-l-xl">-</button>
+                                <span id="modal-qty" class="px-4 py-1.5 font-bold text-sm">1</span>
+                                <button onclick="changeModalQty(1)" class="px-3.5 py-1.5 font-bold text-slate-700 hover:bg-slate-200 rounded-r-xl">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 pt-2">
+                        <button onclick="addToCartFromModal(false)" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                        <button onclick="addToCartFromModal(true)" class="px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm transition-all shadow-md shadow-indigo-600/20 flex items-center justify-center gap-1.5">
+                            <i data-lucide="zap" class="w-4 h-4"></i>
+                            <span>Order Now</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Cart & Checkout Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl overflow-y-auto">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-indigo-600"></i>
+                    <h2 class="text-lg font-extrabold text-slate-900">Your Order Bag</h2>
+                </div>
+                <button onclick="closeCart()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-6 flex-grow">
+                <div id="cart-items-container" class="space-y-3"></div>
+
+                <form id="checkout-form" onsubmit="submitOrder(event)" class="hidden space-y-4 pt-4 border-t border-slate-200">
+                    <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-indigo-600"></i>
+                        <span>Delivery Information</span>
+                    </h3>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name *</label>
+                        <input type="text" id="cust-name" required placeholder="e.g. Tanvir Ahmed" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Phone Number (For Order Confirmation) *</label>
+                        <input type="tel" id="cust-phone" required placeholder="017XXXXXXXX" pattern="[0-9+\-\s]{10,15}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Delivery Zone *</label>
+                        <select id="delivery-zone" onchange="updateCartTotals()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="70">Inside Dhaka (Delivery Charge ৳70)</option>
+                            <option value="120">Outside Dhaka Nationwide (Delivery Charge ৳120)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Full Delivery Address *</label>
+                        <textarea id="cust-address" required rows="2" placeholder="House No, Road No, Area, Thana & District" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-2 text-sm">
+                        <div class="flex justify-between text-slate-600">
+                            <span>Subtotal:</span>
+                            <span id="cart-subtotal" class="font-semibold">৳0</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>Delivery Charge:</span>
+                            <span id="cart-delivery" class="font-semibold">৳70</span>
+                        </div>
+                        <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                            <span>Total (Cash on Delivery):</span>
+                            <span id="cart-total" class="text-indigo-600">৳0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submit-order-btn" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-sm sm:text-base transition-all shadow-lg flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle" class="w-5 h-5"></i>
+                        <span>Confirm Order</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Order Confirmation Modal (No Admin Links) -->
+    <div id="order-success-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-200 space-y-4">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                <i data-lucide="check" class="w-8 h-8 stroke-[3]"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-slate-900">Order Placed Successfully!</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                Thank you! Your order has been received by Tech&amp;thread. Our team will call your phone number shortly to confirm your delivery.
+            </p>
+            <div id="success-order-summary" class="bg-slate-50 p-4 rounded-2xl text-left text-xs space-y-1.5 border border-slate-200"></div>
+            <button onclick="closeSuccessModal()" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-sm transition-all">
+                Continue Shopping
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-extrabold text-white">Tech<span class="text-indigo-500">&amp;</span>thread</span>
+                <span class="text-xs text-slate-500">© 2027 All Rights Reserved.</span>
+            </div>
+            <div class="text-xs sm:text-sm text-center sm:text-right">
+                Customer Care: <span class="text-white font-semibold">01700-000000</span> | Dhaka, Bangladesh
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK & Storefront Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Initialize Firebase Cloud Connection (Links Storefront to Owner Dashboard)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'tech-and-thread-store';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+
+        async function initCloudConnection() {
+            if (!firebaseConfig) return;
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                    if (!user) return;
+
+                    // Listen for Real-Time Catalog Updates from Owner Admin Portal
+                    const catalogRef = doc(db, 'artifacts', appId, 'public', 'data', 'storefront', 'catalog');
+                    onSnapshot(catalogRef, (snap) => {
+                        if (snap.exists() && snap.data().products) {
+                            categories = snap.data().categories || ['Winter', 'Summer', 'Techwear'];
+                            products = snap.data().products;
+                            if (currentCategory !== 'All' && !categories.includes(currentCategory)) {
+                                currentCategory = 'All';
+                            }
+                            renderCategoryUI();
+                            renderProducts();
+                        }
+                    }, (err) => console.error("Catalog listener error:", err));
+                });
+            } catch (err) {
+                console.error("Cloud sync initialization error:", err);
+            }
+        }
+
+        // Dynamic Categories & Products State
+        let categories = ['Winter', 'Summer', 'Techwear'];
+        let products = [
+            {
+                id: 'tt-01',
+                name: 'Signature Cord Hoodie',
+                category: 'Winter',
+                price: 1450,
+                discountPercent: 0,
+                image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80',
+                colors: ['Jet Black', 'Olive Green', 'Charcoal Grey'],
+                colorImages: {
+                    'Jet Black': 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80',
+                    'Olive Green': 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80',
+                    'Charcoal Grey': 'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=600&q=80'
+                },
+                sizes: ['M', 'L', 'XL', 'XXL'],
+                unavailableSizes: [],
+                desc: 'Crafted from 350 GSM premium cotton fleece fabric for superior warmth and everyday street style.'
+            },
+            {
+                id: 'tt-02',
+                name: 'Half-Zip Tech Pullover',
+                category: 'Techwear',
+                price: 1650,
+                discountPercent: 0,
+                image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80',
+                colors: ['Midnight Navy', 'Off White', 'Slate Black'],
+                colorImages: {
+                    'Midnight Navy': 'https://images.unsplash.com/photo-1614975059251-992f11792b9f?auto=format&fit=crop&w=600&q=80',
+                    'Off White': 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80',
+                    'Slate Black': 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80'
+                },
+                sizes: ['M', 'L', 'XL'],
+                unavailableSizes: [],
+                desc: 'Modern half-zip pullover engineered with water-repellent, breathable tech-knit fabric.'
+            },
+            {
+                id: 'tt-03',
+                name: 'Urban Cotton Twill Shirt',
+                category: 'Summer',
+                price: 1150,
+                discountPercent: 0,
+                image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80',
+                colors: ['Sky Blue', 'Sand Beige', 'Pure White', 'Black'],
+                colorImages: {
+                    'Sky Blue': 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80',
+                    'Sand Beige': 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80',
+                    'Pure White': 'https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?auto=format&fit=crop&w=600&q=80',
+                    'Black': 'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=600&q=80'
+                },
+                sizes: ['M', 'L', 'XL', 'XXL'],
+                unavailableSizes: [],
+                desc: '100% soft combed cotton twill shirt tailored for sharp casual and smart-office looks.'
+            },
+            {
+                id: 'tt-04',
+                name: 'Premium Artisan Katua',
+                category: 'Summer',
+                price: 980,
+                discountPercent: 0,
+                image: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80',
+                colors: ['Maroon', 'Mustard Yellow', 'Teal Blue', 'Black'],
+                colorImages: {
+                    'Maroon': 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80',
+                    'Mustard Yellow': 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80',
+                    'Teal Blue': 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80',
+                    'Black': 'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=600&q=80'
+                },
+                sizes: ['M', 'L', 'XL', 'XXL'],
+                unavailableSizes: [],
+                desc: 'Lightweight breathable handloom cotton katua blending traditional comfort with modern tailoring.'
+            },
+            {
+                id: 'tt-05',
+                name: 'Contrast Panel Street Hoodie',
+                category: 'Winter',
+                price: 1550,
+                discountPercent: 0,
+                image: 'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=600&q=80',
+                colors: ['Black & Grey', 'Navy & Cream'],
+                colorImages: {
+                    'Black & Grey': 'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=600&q=80',
+                    'Navy & Cream': 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80'
+                },
+                sizes: ['M', 'L', 'XL'],
+                unavailableSizes: [],
+                desc: 'Dual-tone contrast panel streetwear hoodie with relaxed drop-shoulder silhouette.'
+            },
+            {
+                id: 'tt-06',
+                name: 'Tactical Cargo Joggers',
+                category: 'Techwear',
+                price: 1350,
+                discountPercent: 0,
+                image: 'https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=600&q=80',
+                colors: ['Stealth Black', 'Khaki', 'Army Olive'],
+                colorImages: {
+                    'Stealth Black': 'https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=600&q=80',
+                    'Khaki': 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=600&q=80',
+                    'Army Olive': 'https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=600&q=80'
+                },
+                sizes: ['30', '32', '34', '36'],
+                unavailableSizes: [],
+                desc: 'Multi-pocket utility cargo joggers built with stretchable cotton-spandex twill.'
+            },
+            {
+                id: 'tt-07',
+                name: 'Flannel Check Overshirt',
+                category: 'Winter',
+                price: 1390,
+                discountPercent: 0,
+                image: 'https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=600&q=80',
+                colors: ['Red Check', 'Emerald Check', 'Charcoal Check'],
+                colorImages: {
+                    'Red Check': 'https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=600&q=80',
+                    'Emerald Check': 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80',
+                    'Charcoal Check': 'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=600&q=80'
+                },
+                sizes: ['M', 'L', 'XL'],
+                unavailableSizes: [],
+                desc: 'Ultra-soft brushed flannel overshirt designed for effortless layering over tees.'
+            },
+            {
+                id: 'tt-08',
+                name: 'Aero-Knit Polo T-Shirt',
+                category: 'Summer',
+                price: 850,
+                discountPercent: 0,
+                image: 'https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=600&q=80',
+                colors: ['White', 'Black', 'Royal Blue', 'Burgundy'],
+                colorImages: {
+                    'White': 'https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=600&q=80',
+                    'Black': 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80',
+                    'Royal Blue': 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=80',
+                    'Burgundy': 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80'
+                },
+                sizes: ['M', 'L', 'XL', 'XXL'],
+                unavailableSizes: [],
+                desc: 'Moisture-wicking Aero-Knit pique cotton polo engineered for all-day freshness.'
+            }
+        ];
+
+        function resolveColorHex(colorName) {
+            const c = (colorName || '').toLowerCase();
+            if (c.includes('red') || c.includes('maroon') || c.includes('burgundy')) return '#b91c1c';
+            if (c.includes('emerald') || c.includes('olive') || c.includes('green')) return '#15803d';
+            if (c.includes('charcoal') || c.includes('grey') || c.includes('gray') || c.includes('slate')) return '#334155';
+            if (c.includes('black')) return '#0f172a';
+            if (c.includes('navy') || c.includes('royal') || c.includes('blue') || c.includes('teal')) return '#1d4ed8';
+            if (c.includes('mustard') || c.includes('yellow')) return '#d97706';
+            if (c.includes('beige') || c.includes('khaki') || c.includes('sand')) return '#b45309';
+            if (c.includes('white') || c.includes('cream')) return '#f8fafc';
+            return '#4f46e5';
+        }
+        ];
+
+        function getEffectivePrice(product) {
+            const disc = product.discountPercent || 0;
+            return disc > 0 ? Math.round(product.price - (product.price * disc / 100)) : product.price;
+        }
+
+        let currentCategory = 'All';
+        let selectedProduct = null;
+        let modalColor = '';
+        let modalSize = '';
+        let modalQty = 1;
+        let cart = [];
+
+        // BroadcastChannel for instant local cross-tab sync alongside Cloud Firestore
+        const orderChannel = new BroadcastChannel('tech_and_thread_orders');
+        orderChannel.onmessage = (event) => {
+            if (event.data && event.data.type === 'CATALOG_UPDATED' && event.data.catalog) {
+                categories = event.data.catalog.categories || categories;
+                products = event.data.catalog.products || products;
+                if (currentCategory !== 'All' && !categories.includes(currentCategory)) {
+                    currentCategory = 'All';
+                }
+                renderCategoryUI();
+                renderProducts();
+            }
+        };
+
+        function renderCategoryUI() {
+            const navEl = document.getElementById('header-nav-links');
+            const pillsEl = document.getElementById('category-pills');
+
+            navEl.innerHTML = `<button onclick="filterCategory('All')" class="hover:text-indigo-600 transition-colors">All Collection</button>` +
+                categories.map(cat => `<button onclick="filterCategory('${cat}')" class="hover:text-indigo-600 transition-colors">${cat}</button>`).join('');
+
+            const allCats = ['All', ...categories];
+            pillsEl.innerHTML = allCats.map(cat => `
+                <button onclick="filterCategory('${cat}')" data-cat="${cat}" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                    currentCategory === cat ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                }">${cat}</button>
+            `).join('');
+        }
+
+        window.renderProducts = function() {
+            const grid = document.getElementById('product-grid');
+            const searchQuery = document.getElementById('search-input').value.toLowerCase();
+
+            const filtered = products.filter(p => {
+                const matchesCat = currentCategory === 'All' || p.category === currentCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">Sorry, no products found matching your search.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => {
+                const disc = product.discountPercent || 0;
+                const effectivePrice = getEffectivePrice(product);
+                const unavailable = product.unavailableSizes || [];
+                const availableSizes = product.sizes.filter(s => !unavailable.includes(s));
+
+                return `
+                    <div onclick="openProductModal('${product.id}')" class="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-64 bg-slate-100 overflow-hidden">
+                                <img src="${product.image}" onerror="this.src='https://placehold.co/400x450/f1f5f9/0f172a?text=${encodeURIComponent(product.name)}'" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-sm text-slate-800 text-[11px] font-bold shadow-sm">${product.category}</span>
+                                ${disc > 0 ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-extrabold shadow-sm">-${disc}% OFF</span>` : ''}
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-slate-900 text-base group-hover:text-indigo-600 transition-colors">${product.name}</h3>
+                                <p class="text-xs text-slate-500 mt-1 line-clamp-1">${product.colors.length} Colors • Sizes: ${availableSizes.length > 0 ? availableSizes.join(', ') : 'Stock Out'}</p>
+                            </div>
+                        </div>
+                        <div class="px-4 pb-4 pt-2 flex items-center justify-between border-t border-slate-100">
+                            <div>
+                                <span class="text-lg font-extrabold text-slate-900">৳${effectivePrice.toLocaleString()}</span>
+                                ${disc > 0 ? `<span class="text-xs line-through text-slate-400 ml-1">৳${product.price.toLocaleString()}</span>` : ''}
+                            </div>
+                            <button class="px-3.5 py-2 rounded-xl bg-slate-900 group-hover:bg-indigo-600 text-white text-xs font-semibold transition-colors flex items-center gap-1.5">
+                                <span>Select Options</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        };
+
+        window.filterCategory = function(category) {
+            currentCategory = category;
+            renderCategoryUI();
+            renderProducts();
+        };
+
+        window.openProductModal = function(productId) {
+            selectedProduct = products.find(p => p.id === productId);
+            if (!selectedProduct) return;
+
+            const unavailable = selectedProduct.unavailableSizes || [];
+            const firstAvailableSize = selectedProduct.sizes.find(s => !unavailable.includes(s)) || '';
+
+            // Keep color unselected initially so default product image shows until customer picks a color
+            modalColor = '';
+            modalSize = firstAvailableSize;
+            modalQty = 1;
+
+            const disc = selectedProduct.discountPercent || 0;
+            const effectivePrice = getEffectivePrice(selectedProduct);
+
+            const modalImg = document.getElementById('modal-img');
+            modalImg.src = selectedProduct.image;
+            modalImg.style.filter = 'none';
+            document.getElementById('modal-color-tint').style.opacity = '0';
+            document.getElementById('modal-active-color-pill').classList.add('hidden');
+
+            document.getElementById('modal-category').textContent = selectedProduct.category;
+            document.getElementById('modal-title').textContent = selectedProduct.name;
+            document.getElementById('modal-price').textContent = `৳${effectivePrice.toLocaleString()}`;
+
+            const oldPriceEl = document.getElementById('modal-old-price');
+            const discBadgeEl = document.getElementById('modal-discount-badge');
+            if (disc > 0) {
+                oldPriceEl.textContent = `৳${selectedProduct.price.toLocaleString()}`;
+                oldPriceEl.classList.remove('hidden');
+                discBadgeEl.textContent = `-${disc}% OFF`;
+                discBadgeEl.classList.remove('hidden');
+            } else {
+                oldPriceEl.classList.add('hidden');
+                discBadgeEl.classList.add('hidden');
+            }
+
+            document.getElementById('modal-desc').textContent = selectedProduct.desc;
+            document.getElementById('modal-qty').textContent = modalQty;
+
+            renderModalSelectors();
+            document.getElementById('product-modal').classList.remove('hidden');
+            lucide.createIcons();
+        };
+
+        window.closeProductModal = function() {
+            document.getElementById('product-modal').classList.add('hidden');
+        };
+
+        function updateModalPreviewForColor() {
+            const modalImg = document.getElementById('modal-img');
+            const tintEl = document.getElementById('modal-color-tint');
+            const pillEl = document.getElementById('modal-active-color-pill');
+            const dotEl = document.getElementById('modal-active-color-dot');
+            const textEl = document.getElementById('modal-active-color-text');
+
+            if (!modalColor) {
+                modalImg.src = selectedProduct.image;
+                tintEl.style.opacity = '0';
+                pillEl.classList.add('hidden');
+                return;
+            }
+
+            const colorMap = selectedProduct.colorImages || {};
+            const mappedImg = colorMap[modalColor];
+            const hex = resolveColorHex(modalColor);
+
+            if (mappedImg) {
+                modalImg.src = mappedImg;
+                tintEl.style.opacity = '0';
+            } else {
+                // Fallback if admin added a custom color without a separate image URL
+                modalImg.src = selectedProduct.image;
+                tintEl.style.backgroundColor = hex;
+                tintEl.style.opacity = '0.28';
+            }
+
+            dotEl.style.backgroundColor = hex;
+            textEl.textContent = modalColor;
+            pillEl.classList.remove('hidden');
+        }
+
+        function renderModalSelectors() {
+            const unavailable = selectedProduct.unavailableSizes || [];
+            document.getElementById('selected-color-label').textContent = modalColor || 'Choose a color (Default Preview)';
+            document.getElementById('selected-size-label').textContent = modalSize || 'Out of Stock';
+
+            document.getElementById('modal-colors').innerHTML = selectedProduct.colors.map(color => `
+                <button type="button" onclick="selectModalColor('${color}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 ${modalColor === color ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+                    <span class="w-2.5 h-2.5 rounded-full border border-slate-300" style="background-color: ${resolveColorHex(color)}"></span>
+                    <span>${color}</span>
+                </button>
+            `).join('');
+
+            document.getElementById('modal-sizes').innerHTML = selectedProduct.sizes.map(size => {
+                const isOff = unavailable.includes(size);
+                if (isOff) {
+                    return `
+                        <button type="button" disabled class="min-w-[44px] px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-100 text-slate-400 line-through cursor-not-allowed" title="Currently out of stock">
+                            ${size}
+                        </button>
+                    `;
+                }
+                return `
+                    <button type="button" onclick="selectModalSize('${size}')" class="min-w-[44px] px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${modalSize === size ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+                        ${size}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.selectModalColor = function(color) {
+            modalColor = color;
+            updateModalPreviewForColor();
+            renderModalSelectors();
+        };
+
+        window.selectModalSize = function(size) {
+            const unavailable = selectedProduct?.unavailableSizes || [];
+            if (unavailable.includes(size)) return;
+            modalSize = size;
+            renderModalSelectors();
+        };
+
+        window.changeModalQty = function(delta) {
+            modalQty = Math.max(1, modalQty + delta);
+            document.getElementById('modal-qty').textContent = modalQty;
+        };
+
+        window.addToCartFromModal = function(openCheckoutImmediately) {
+            if (!selectedProduct) return;
+            if (!modalColor) {
+                showToast('Select a Color', 'Please select your preferred color first.');
+                return;
+            }
+            if (!modalSize) {
+                showToast('Out of Stock', 'Sorry, all sizes for this item are currently unavailable.');
+                return;
+            }
+
+            const effectivePrice = getEffectivePrice(selectedProduct);
+            const selectedColorImage = (selectedProduct.colorImages && selectedProduct.colorImages[modalColor]) || selectedProduct.image;
+            const existingIndex = cart.findIndex(item =>
+                item.id === selectedProduct.id &&
+                item.color === modalColor &&
+                item.size === modalSize
+            );
+
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += modalQty;
+            } else {
+                cart.push({
+                    id: selectedProduct.id,
+                    name: selectedProduct.name,
+                    price: effectivePrice,
+                    image: selectedColorImage,
+                    color: modalColor,
+                    size: modalSize,
+                    qty: modalQty
+                });
+            }
+
+            updateCartUI();
+            closeProductModal();
+
+            if (openCheckoutImmediately) {
+                openCart();
+            } else {
+                showToast('Added to Bag', `${selectedProduct.name} (${modalSize}, ${modalColor}) has been added to your order bag.`);
+            }
+        };
+
+        window.removeCartItem = function(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+
+            const container = document.getElementById('cart-items-container');
+            const form = document.getElementById('checkout-form');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 space-y-3">
+                        <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                            <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-600">Your order bag is currently empty</p>
+                        <p class="text-xs text-slate-400">Select your favorite outfits to start ordering</p>
+                    </div>
+                `;
+                form.classList.add('hidden');
+            } else {
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                        <div class="flex-grow min-w-0">
+                            <h4 class="font-bold text-sm text-slate-900 truncate">${item.name}</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Color: <span class="font-semibold text-slate-700">${item.color}</span> | Size: <span class="font-semibold text-slate-700">${item.size}</span></p>
+                            <p class="text-xs font-bold text-indigo-600 mt-1">৳${item.price.toLocaleString()} × ${item.qty} = ৳${(item.price * item.qty).toLocaleString()}</p>
+                        </div>
+                        <button onclick="removeCartItem(${idx})" class="p-2 text-slate-400 hover:text-red-600 transition-colors" title="Remove">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+                form.classList.remove('hidden');
+                updateCartTotals();
+            }
+
+            lucide.createIcons();
+        }
+
+        window.updateCartTotals = function() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const zoneCharge = parseInt(document.getElementById('delivery-zone').value || '70', 10);
+            const delivery = totalQty >= 2 ? 0 : zoneCharge;
+            const total = subtotal + delivery;
+
+            document.getElementById('cart-subtotal').textContent = `৳${subtotal.toLocaleString()}`;
+            document.getElementById('cart-delivery').textContent = delivery === 0 ? 'FREE (৳0)' : `৳${delivery}`;
+            document.getElementById('cart-total').textContent = `৳${total.toLocaleString()}`;
+        };
+
+        window.openCart = function() {
+            updateCartUI();
+            document.getElementById('cart-drawer').classList.remove('hidden');
+        };
+
+        window.closeCart = function() {
+            document.getElementById('cart-drawer').classList.add('hidden');
+        };
+
+        // Submit Customer Order to Linked Owner Dashboard
+        window.submitOrder = async function(event) {
+            event.preventDefault();
+            if (cart.length === 0) return;
+
+            const submitBtn = document.getElementById('submit-order-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span>Placing Order...</span>`;
+
+            const customerName = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const zoneCharge = parseInt(document.getElementById('delivery-zone').value || '70', 10);
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const deliveryCharge = totalQty >= 2 ? 0 : zoneCharge;
+            const totalAmount = subtotal + deliveryCharge;
+
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            const dateString = now.toLocaleDateString('en-US');
+
+            const orderPayload = {
+                orderId: 'TT-' + Math.floor(1050 + Math.random() * 8900),
+                customerName,
+                phone,
+                address,
+                deliveryCharge,
+                totalAmount,
+                status: 'New',
+                isRead: false,
+                timestampText: `${dateString}, ${timeString}`,
+                createdAtMs: Date.now(),
+                items: cart.map(i => ({
+                    name: i.name,
+                    color: i.color,
+                    size: i.size,
+                    qty: i.qty,
+                    price: i.price
+                }))
+            };
+
+            try {
+                // 1. Send to Firestore Public Orders Collection (So Owner Dashboard receives it from anywhere)
+                if (db && currentUser) {
+                    const ordersRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+                    await addDoc(ordersRef, {
+                        ...orderPayload,
+                        createdAt: serverTimestamp()
+                    });
+                }
+
+                // 2. Also broadcast via BroadcastChannel for instant local tab sync
+                orderChannel.postMessage({ type: 'NEW_ORDER', order: orderPayload });
+
+                const itemSummary = orderPayload.items.map(i => `${i.name} (Size: ${i.size}, Color: ${i.color}, ×${i.qty})`).join(', ');
+
+                // Reset Cart & UI
+                cart = [];
+                document.getElementById('checkout-form').reset();
+                updateCartUI();
+                closeCart();
+
+                // Show Customer Confirmation Popup
+                document.getElementById('success-order-summary').innerHTML = `
+                    <p><strong>Order ID:</strong> ${orderPayload.orderId}</p>
+                    <p><strong>Name:</strong> ${customerName}</p>
+                    <p><strong>Phone:</strong> ${phone}</p>
+                    <p><strong>Items:</strong> ${itemSummary}</p>
+                    <p><strong>Total Bill:</strong> ৳${totalAmount.toLocaleString()} (Cash on Delivery)</p>
+                `;
+                document.getElementById('order-success-modal').classList.remove('hidden');
+            } catch (error) {
+                console.error("Order submission error:", error);
+                showToast('Order Failed', 'Something went wrong while placing your order. Please try again.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i data-lucide="check-circle" class="w-5 h-5"></i><span>Confirm Order</span>`;
+                lucide.createIcons();
+            }
+        };
+
+        window.closeSuccessModal = function() {
+            document.getElementById('order-success-modal').classList.add('hidden');
+        };
+
+        function showToast(title, message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto p-4 rounded-2xl shadow-xl border bg-white text-slate-900 border-slate-200 animate-toast flex items-start gap-3`;
+            toast.innerHTML = `
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="check-circle" class="w-5 h-5"></i>
+                </div>
+                <div class="flex-grow min-w-0">
+                    <h4 class="font-bold text-sm">${title}</h4>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">${message}</p>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-slate-700">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => { if (toast.parentElement) toast.remove(); }, 4000);
+        }
+
+        window.onload = async function() {
+            renderCategoryUI();
+            renderProducts();
+            lucide.createIcons();
+            await initCloudConnection();
+        };
+    </script>
+</body>
+</html>
