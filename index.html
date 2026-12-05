@@ -37,11 +37,10 @@
         🎉 Cash on Delivery Nationwide! Free Delivery on Orders of 2 or More Items.
     </div>
 
-    <!-- Navigation Header (Pure Customer Storefront - No Admin Buttons) -->
+    <!-- Navigation Header -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Brand Logo -->
                 <a href="#" onclick="filterCategory('All')" class="flex items-center gap-2.5 group">
                     <div class="w-10 h-10 bg-slate-900 text-white rounded-xl flex items-center justify-center font-extrabold text-xl tracking-tighter group-hover:bg-indigo-600 transition-colors shadow-sm">
                         T&amp;t
@@ -52,12 +51,10 @@
                     </div>
                 </a>
 
-                <!-- Desktop Navigation Links -->
                 <nav id="header-nav-links" class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
                     <button onclick="filterCategory('All')" class="hover:text-indigo-600 transition-colors">All Collection</button>
                 </nav>
 
-                <!-- Customer Shopping Bag Button -->
                 <div class="flex items-center gap-3">
                     <button onclick="openCart()" class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm">
                         <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -92,7 +89,6 @@
                     </div>
                 </div>
 
-                <!-- Featured Hero Showcase -->
                 <div class="hidden lg:grid grid-cols-2 gap-4">
                     <div onclick="openProductModal('tt-01')" class="cursor-pointer bg-slate-800/80 border border-slate-700/80 p-4 rounded-2xl backdrop-blur-sm transform translate-y-4 hover:border-indigo-500 transition-all">
                         <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x450/1e293b/ffffff?text=Signature+Hoodie'" alt="Signature Hoodie" class="w-full h-56 object-cover rounded-xl mb-3">
@@ -139,7 +135,6 @@
             </div>
         </div>
 
-        <!-- Product Grid -->
         <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8"></div>
     </section>
 
@@ -205,19 +200,16 @@
                         </div>
                         <p id="modal-desc" class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">Description</p>
 
-                        <!-- Color Selector -->
                         <div class="mt-4">
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Select Color: <span id="selected-color-label" class="text-slate-900">Black</span></label>
                             <div id="modal-colors" class="flex flex-wrap gap-2"></div>
                         </div>
 
-                        <!-- Size Selector -->
                         <div class="mt-4">
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Select Size: <span id="selected-size-label" class="text-slate-900">L</span></label>
                             <div id="modal-sizes" class="flex flex-wrap gap-2"></div>
                         </div>
 
-                        <!-- Quantity -->
                         <div class="mt-4">
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Quantity</label>
                             <div class="inline-flex items-center border border-slate-200 rounded-xl bg-slate-50">
@@ -312,7 +304,7 @@
         </div>
     </div>
 
-    <!-- Customer Order Confirmation Modal (No Admin Links) -->
+    <!-- Customer Order Confirmation Modal -->
     <div id="order-success-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-200 space-y-4">
             <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
@@ -348,9 +340,19 @@
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Initialize Firebase Cloud Connection (Links Storefront to Owner Dashboard)
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'tech-and-thread-store';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+            ? JSON.parse(__firebase_config)
+            : {
+                apiKey: "AIzaSyCWR8hH_mtyIFOZXgSGJABWjeKOqlGlYeE",
+                authDomain: "tech-threadsadmin.firebaseapp.com",
+                projectId: "tech-threadsadmin",
+                storageBucket: "tech-threadsadmin.firebasestorage.app",
+                messagingSenderId: "313058747098",
+                appId: "1:313058747098:web:a265127fee1f81155cfbe3",
+                measurementId: "G-K58FRK9WYM"
+            };
+
         let db = null;
         let auth = null;
         let currentUser = null;
@@ -372,7 +374,6 @@
                     currentUser = user;
                     if (!user) return;
 
-                    // Listen for Real-Time Catalog Updates from Owner Admin Portal
                     const catalogRef = doc(db, 'artifacts', appId, 'public', 'data', 'storefront', 'catalog');
                     onSnapshot(catalogRef, (snap) => {
                         if (snap.exists() && snap.data().products) {
@@ -391,7 +392,6 @@
             }
         }
 
-        // Dynamic Categories & Products State
         let categories = ['Winter', 'Summer', 'Techwear'];
         let products = [
             {
@@ -546,7 +546,6 @@
             if (c.includes('white') || c.includes('cream')) return '#f8fafc';
             return '#4f46e5';
         }
-        ];
 
         function getEffectivePrice(product) {
             const disc = product.discountPercent || 0;
@@ -560,7 +559,6 @@
         let modalQty = 1;
         let cart = [];
 
-        // BroadcastChannel for instant local cross-tab sync alongside Cloud Firestore
         const orderChannel = new BroadcastChannel('tech_and_thread_orders');
         orderChannel.onmessage = (event) => {
             if (event.data && event.data.type === 'CATALOG_UPDATED' && event.data.catalog) {
@@ -653,7 +651,6 @@
             const unavailable = selectedProduct.unavailableSizes || [];
             const firstAvailableSize = selectedProduct.sizes.find(s => !unavailable.includes(s)) || '';
 
-            // Keep color unselected initially so default product image shows until customer picks a color
             modalColor = '';
             modalSize = firstAvailableSize;
             modalQty = 1;
@@ -717,7 +714,6 @@
                 modalImg.src = mappedImg;
                 tintEl.style.opacity = '0';
             } else {
-                // Fallback if admin added a custom color without a separate image URL
                 modalImg.src = selectedProduct.image;
                 tintEl.style.backgroundColor = hex;
                 tintEl.style.opacity = '0.28';
@@ -883,7 +879,6 @@
             document.getElementById('cart-drawer').classList.add('hidden');
         };
 
-        // Submit Customer Order to Linked Owner Dashboard
         window.submitOrder = async function(event) {
             event.preventDefault();
             if (cart.length === 0) return;
@@ -927,7 +922,6 @@
             };
 
             try {
-                // 1. Send to Firestore Public Orders Collection (So Owner Dashboard receives it from anywhere)
                 if (db && currentUser) {
                     const ordersRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
                     await addDoc(ordersRef, {
@@ -936,18 +930,15 @@
                     });
                 }
 
-                // 2. Also broadcast via BroadcastChannel for instant local tab sync
                 orderChannel.postMessage({ type: 'NEW_ORDER', order: orderPayload });
 
                 const itemSummary = orderPayload.items.map(i => `${i.name} (Size: ${i.size}, Color: ${i.color}, ×${i.qty})`).join(', ');
 
-                // Reset Cart & UI
                 cart = [];
                 document.getElementById('checkout-form').reset();
                 updateCartUI();
                 closeCart();
 
-                // Show Customer Confirmation Popup
                 document.getElementById('success-order-summary').innerHTML = `
                     <p><strong>Order ID:</strong> ${orderPayload.orderId}</p>
                     <p><strong>Name:</strong> ${customerName}</p>
